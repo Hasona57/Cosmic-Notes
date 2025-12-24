@@ -1,0 +1,45 @@
+---
+import '../../styles/global.css';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('blog');
+---
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Archive</title>
+</head>
+
+<body>
+
+  <!-- NAV BAR -->
+  <nav class="nav">
+    <a href="/">Home</a>
+    <a href="/posts">Archive</a>
+    <a href="/mission-control">Mission</a>
+    <a href="/star-map">Star Map</a>
+    <a href="/transmission-log">Logs</a>
+    <a href="/crew">Crew</a>
+    <a href="/code-of-the-cosmos">Code</a>
+  </nav>
+
+  <main class="page-shell">
+    <h1>Archive</h1>
+    <p>All recorded transmissions are listed below.</p>
+
+    {posts.length === 0 && <p>No posts yet.</p>}
+
+    <ul>
+      {posts.map(post => (
+        <li>
+          <a href={`/posts/${post.id}`}>
+            {post.data.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+
+</body>
+</html>

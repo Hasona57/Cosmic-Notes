@@ -1,0 +1,17 @@
+---
+import FormattedDate from '../components/FormattedDate.astro';
+import '../styles/global.css';
+import '../styles/post.css';
+
+const { title, description, pubDate } = Astro.props;
+---
+
+<div class="page-shell post">
+  <h1>{title}</h1>
+  <p class="description">{description}</p>
+  <FormattedDate date={pubDate} />
+
+  <div class="body">
+    <slot />
+  </div>
+</div>

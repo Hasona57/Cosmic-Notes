@@ -1,0 +1,37 @@
+---
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('blog');
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Star Map</title>
+  </head>
+  <body>
+    <nav class="nav">
+      <a href="/">Home</a>
+      <a href="/posts">Archive</a>
+      <a href="/mission-control">Mission</a>
+      <a href="/star-map">Star Map</a>
+      <a href="/transmission-log">Logs</a>
+      <a href="/crew">Crew</a>
+      <a href="/code-of-the-cosmos">Code</a>
+    </nav>
+
+    <main class="page-shell">
+      <h1>Star Map</h1>
+
+      <ul>
+        {posts.map((post, index) => (
+          <li>
+            Sector {index + 1}: 
+            <a href={`/posts/${post.id}`}>{post.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+.post h1 {
+  margin-bottom: 0.5rem;
+}
+
+.post .description {
+  color: #94a3b8;
+}
+
+.post .body {
+  margin-top: 2rem;
+  line-height: 1.6;
+}
